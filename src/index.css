@@ -9,6 +9,7 @@
     width: 100%;
     height: 100%;
     background: #1d3557;
+    color: #fff3d6;
     overflow: hidden;
     overscroll-behavior: none;
     font-family: "Plus Jakarta Sans", "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -18,5 +19,172 @@
 
   .font-display {
     font-family: "Baloo 2", "Outfit", system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Tactile Indian Wedding Arcade Utilities */
+.arcade-card {
+  background: linear-gradient(180deg, rgba(29, 53, 87, 0.94) 0%, rgba(18, 34, 58, 0.97) 100%);
+  border: 2px solid rgba(255, 182, 39, 0.45);
+  box-shadow: 0 12px 32px rgba(9, 17, 32, 0.65), inset 0 1px 0 rgba(255, 243, 214, 0.14);
+}
+
+.parchment-card {
+  background: linear-gradient(180deg, #fff8e7 0%, #fff3d6 100%);
+  color: #272c47;
+  border: 2px solid #e9d6ac;
+  box-shadow: 0 8px 24px rgba(13, 23, 42, 0.35), inset 0 1px 0 #ffffff;
+}
+
+.btn-arcade {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  border-radius: 1rem;
+  transition: transform 90ms ease, box-shadow 90ms ease, filter 120ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-arcade:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.btn-arcade:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #ffca4b 0%, #ffb627 100%);
+  color: #1d3557;
+  border: 2px solid #ffe49e;
+  box-shadow: 0 5px 0 #c67d00, 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+.btn-gold:active:not(:disabled) {
+  box-shadow: 0 2px 0 #c67d00, 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-crimson {
+  background: linear-gradient(180deg, #f26841 0%, #e4572e 100%);
+  color: #fff3d6;
+  border: 2px solid #ff9d80;
+  box-shadow: 0 5px 0 #a33312, 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+.btn-crimson:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+.btn-crimson:active:not(:disabled) {
+  box-shadow: 0 2px 0 #a33312, 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-teal {
+  background: linear-gradient(180deg, #139b99 0%, #0e7c7b 100%);
+  color: #fff3d6;
+  border: 2px solid #5eead4;
+  box-shadow: 0 4px 0 #085251, 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+.btn-teal:active:not(:disabled) {
+  box-shadow: 0 1px 0 #085251, 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.btn-indigo {
+  background: linear-gradient(180deg, #274775 0%, #1d3557 100%);
+  color: #fff3d6;
+  border: 2px solid rgba(255, 243, 214, 0.28);
+  box-shadow: 0 4px 0 #0f1e33, 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+.btn-indigo:active:not(:disabled) {
+  box-shadow: 0 1px 0 #0f1e33, 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.btn-cream {
+  background: linear-gradient(180deg, #fffaf0 0%, #fff3d6 100%);
+  color: #1d3557;
+  border: 2px solid #ffb627;
+  box-shadow: 0 4px 0 #d49415, 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+.btn-cream:active:not(:disabled) {
+  box-shadow: 0 1px 0 #d49415, 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Marigold Toran stripe */
+.toran-border {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #ffb627 0px,
+    #ffb627 14px,
+    #e4572e 14px,
+    #e4572e 28px,
+    #0e7c7b 28px,
+    #0e7c7b 42px,
+    #ef476f 42px,
+    #ef476f 56px
+  );
+}
+
+/* Custom scrollbar inside modals */
+.baraat-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.baraat-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 30, 51, 0.35);
+  border-radius: 9999px;
+}
+.baraat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 182, 39, 0.5);
+  border-radius: 9999px;
+}
+
+@keyframes moodLowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(228, 87, 46, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(228, 87, 46, 0);
+  }
+}
+
+.animate-mood-pulse {
+  animation: moodLowPulse 0.9s ease-in-out infinite;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
