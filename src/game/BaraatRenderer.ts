@@ -211,17 +211,9 @@ export class BaraatRenderer {
       const store = useGameStore.getState();
       if (store.screen === 'playing' && this.state.mode === 'playing') {
         e.preventDefault();
+        audio.ensure();
         this.pendingBlast = true;
       }
-    } else if (code === 'KeyP' || code === 'Escape') {
-      const store = useGameStore.getState();
-      if (store.screen === 'playing') {
-        store.pauseRun();
-      } else if (store.screen === 'paused') {
-        store.resumeRun();
-      }
-    } else if (code === 'KeyM') {
-      useGameStore.getState().toggleMuted();
     }
   };
 
@@ -412,7 +404,7 @@ export class BaraatRenderer {
       return;
     }
 
-    if (this.state.mode === 'playing' || this.state.mode === 'revive') {
+    if (store.screen === 'playing' && (this.state.mode === 'playing' || this.state.mode === 'revive')) {
       const input = this.buildStepInput();
       stepGame(this.state, dt, input);
       this.processEvents();

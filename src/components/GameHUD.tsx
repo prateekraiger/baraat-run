@@ -240,6 +240,16 @@ export const GameHUD: React.FC = () => {
               <Heart className="w-5 h-5 fill-current text-[#E4572E]" />
               <span>REVIVE ({hud.revivesLeft} left)</span>
             </ArcadeButton>
+            <button
+              type="button"
+              onClick={() => {
+                playClick();
+                window.dispatchEvent(new CustomEvent('baraat:decline-revive'));
+              }}
+              className="mt-2.5 text-xs font-bold text-[#FFE9A8]/75 hover:text-[#FFF3D6] underline cursor-pointer"
+            >
+              Skip &amp; See Results
+            </button>
           </div>
         )}
 

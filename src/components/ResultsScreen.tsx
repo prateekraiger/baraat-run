@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Coins,
   Flame,
-  Heart,
   Home,
   RotateCcw,
   Share2,
@@ -14,7 +13,7 @@ import {
 } from 'lucide-react';
 import { activeMissions, CITIES } from '../engine';
 import { useGameStore } from '../store/gameStore';
-import { ArcadeButton, formatNum, triggerHaptic } from './ui';
+import { ArcadeButton, formatNum } from './ui';
 
 export interface ResultsScreenProps {
   onOpenShop: () => void;
@@ -26,7 +25,6 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
   onOpenShare,
 }) => {
   const save = useGameStore((s) => s.save);
-  const hud = useGameStore((s) => s.hud);
   const runResults = useGameStore((s) => s.runResults);
   const startNewRun = useGameStore((s) => s.startNewRun);
   const exitRunToHome = useGameStore((s) => s.exitRunToHome);
@@ -217,22 +215,6 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
               })}
             </div>
           </div>
-        )}
-
-        {/* Revive option if available */}
-        {hud.revivesLeft > 0 && (
-          <ArcadeButton
-            variant="crimson"
-            size="lg"
-            className="w-full"
-            onClick={() => {
-              triggerHaptic(20);
-              window.dispatchEvent(new CustomEvent('baraat:revive'));
-            }}
-          >
-            <Heart className="w-5 h-5 fill-current" />
-            <span>Revive Baraat ({hud.revivesLeft} left)</span>
-          </ArcadeButton>
         )}
 
         {/* Action Buttons */}
