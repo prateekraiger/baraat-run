@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { audio } from '../audio/index';
 import { useGameStore } from '../store/gameStore';
 
@@ -37,7 +38,11 @@ export function formatDuration(sec: number): string {
 
 export type ArcadeVariant = 'gold' | 'crimson' | 'teal' | 'indigo' | 'cream';
 
-interface ArcadeButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ArcadeButtonProps
+  extends Omit<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    'onAnimationStart' | 'onDragStart' | 'onDragEnd' | 'onDrag'
+  > {
   variant?: ArcadeVariant;
   size?: 'sm' | 'md' | 'lg';
   silent?: boolean;
@@ -67,9 +72,15 @@ export const ArcadeButton: React.FC<ArcadeButtonProps> = ({
   ...rest
 }) => {
   const largeHud = useGameStore((s) => s.save.largeHud);
+  const reducedMotion = useGameStore((s) => s.save.reducedMotion);
+  const disableMotion = reducedMotion || Boolean(rest.disabled);
+
   return (
-    <button
+    <motion.button
       type="button"
+      whileHover={disableMotion ? undefined : { scale: 1.02, y: -1 }}
+      whileTap={disableMotion ? undefined : { scale: 0.96, y: 2 }}
+      transition={{ type: 'spring', stiffness: 520, damping: 28, mass: 0.7 }}
       className={`btn-arcade ${VARIANT_CLASS[variant]} ${SIZE_CLASS[size]} ${
         largeHud ? 'text-[1.06em]' : ''
       } ${className}`}
@@ -83,7 +94,7 @@ export const ArcadeButton: React.FC<ArcadeButtonProps> = ({
       {...rest}
     >
       {children}
-    </button>
+    </motion.button>
   );
 };
 
@@ -107,6 +118,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
   children,
 }) => {
   const largeHud = useGameStore((s) => s.save.largeHud);
+  const reducedMotion = useGameStore((s) => s.save.reducedMotion);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -120,8 +132,16 @@ export const ModalShell: React.FC<ModalShellProps> = ({
   }, [onClose]);
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reducedMotion ? 0.01 : 0.18 }}
       className="fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-5 bg-[#0a1426]/80 backdrop-blur-sm"
+      style={{
+        paddingTop: 'max(0.75rem, env(safe-area-inset-top))',
+        paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))',
+      }}
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -132,8 +152,16 @@ export const ModalShell: React.FC<ModalShellProps> = ({
         }
       }}
     >
-      <div
-        className={`arcade-card animate-modal-pop relative w-full ${maxWidthClass} max-h-[90vh] flex flex-col rounded-3xl overflow-hidden ${
+      <motion.div
+        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 14 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
+        transition={
+          reducedMotion
+            ? { duration: 0.01 }
+            : { type: 'spring', stiffness: 420, damping: 30, mass: 0.8 }
+        }
+        className={`arcade-card relative w-full ${maxWidthClass} max-h-[90vh] flex flex-col rounded-3xl overflow-hidden ${
           largeHud ? 'text-base' : 'text-sm'
         }`}
       >
@@ -156,8 +184,11 @@ export const ModalShell: React.FC<ModalShellProps> = ({
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {headerRight}
-            <button
+            <motion.button
               type="button"
+              whileHover={reducedMotion ? undefined : { scale: 1.06 }}
+              whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+              transition={{ type: 'spring', stiffness: 520, damping: 28 }}
               onClick={() => {
                 playClick();
                 onClose();
@@ -166,14 +197,14 @@ export const ModalShell: React.FC<ModalShellProps> = ({
               className="w-9 h-9 rounded-xl bg-[#274775]/80 hover:bg-[#E4572E] text-[#FFF3D6] border border-[#FFF3D6]/20 flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
-            </button>
+            </motion.button>
           </div>
         </div>
         <div className="baraat-scroll flex-1 overflow-y-auto p-4 sm:p-5">
           {children}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 
@@ -189,22 +220,29 @@ export const ToggleChip: React.FC<ToggleRowProps> = ({
   active,
   onToggle,
   icon,
-}) => (
-  <button
-    type="button"
-    onClick={() => {
-      playClick();
-      triggerHaptic(8);
-      onToggle();
-    }}
-    aria-pressed={active}
-    className={`flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
-      active
-        ? 'bg-[#FFB627]/20 border-[#FFB627] text-[#FFF3D6]'
-        : 'bg-[#152845]/75 border-[#FFF3D6]/15 text-[#FFF3D6]/65 hover:text-[#FFF3D6]'
-    }`}
-  >
-    {icon}
-    <span>{label}</span>
-  </button>
-);
+}) => {
+  const reducedMotion = useGameStore((s) => s.save.reducedMotion);
+
+  return (
+    <motion.button
+      type="button"
+      whileHover={reducedMotion ? undefined : { scale: 1.02 }}
+      whileTap={reducedMotion ? undefined : { scale: 0.94 }}
+      transition={{ type: 'spring', stiffness: 500, damping: 26 }}
+      onClick={() => {
+        playClick();
+        triggerHaptic(8);
+        onToggle();
+      }}
+      aria-pressed={active}
+      className={`flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
+        active
+          ? 'bg-[#FFB627]/20 border-[#FFB627] text-[#FFF3D6]'
+          : 'bg-[#152845]/75 border-[#FFF3D6]/15 text-[#FFF3D6]/65 hover:text-[#FFF3D6]'
+      }`}
+    >
+      {icon}
+      <span>{label}</span>
+    </motion.button>
+  );
+};
