@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #1d3557;
+    overflow: hidden;
+    overscroll-behavior: none;
+    font-family: "Plus Jakarta Sans", "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  .font-display {
+    font-family: "Baloo 2", "Outfit", system-ui, -apple-system, sans-serif;
+  }
+}
