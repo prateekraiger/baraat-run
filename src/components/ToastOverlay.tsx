@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Award, Sparkles, Trophy } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useGameStore } from '../store/gameStore';
 
 export interface ToastItem {
@@ -11,6 +12,7 @@ export interface ToastItem {
 
 export const ToastOverlay: React.FC = () => {
   const runResults = useGameStore((s) => s.runResults);
+  const reducedMotion = useGameStore((s) => s.save.reducedMotion);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const pushToast = (toast: Omit<ToastItem, 'id'>) => {
@@ -53,39 +55,51 @@ export const ToastOverlay: React.FC = () => {
     return () => window.removeEventListener('baraat:toast', onCustomToast);
   }, []);
 
-  if (toasts.length === 0) return null;
-
   return (
     <div
-      className="pointer-events-none fixed top-3 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-sm"
+      className="pointer-events-none fixed left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-sm"
+      style={{ top: 'max(0.75rem, env(safe-area-inset-top))' }}
       aria-live="polite"
     >
-      {toasts.map((t) => (
-        <div
-          key={t.id}
-          className="arcade-card animate-modal-pop rounded-2xl px-3.5 py-2.5 border-[#FFB627] flex items-center gap-2.5 shadow-2xl"
-        >
-          <div className="w-8 h-8 rounded-xl bg-[#FFB627]/20 border border-[#FFB627]/50 flex items-center justify-center text-[#FFB627] shrink-0">
-            {t.kind === 'achievement' ? (
-              <Trophy className="w-4 h-4" />
-            ) : t.kind === 'mission' ? (
-              <Award className="w-4 h-4" />
-            ) : (
-              <Sparkles className="w-4 h-4" />
-            )}
-          </div>
-          <div className="min-w-0">
-            <div className="font-extrabold text-xs text-[#FFF3D6] truncate">
-              {t.title}
+      <AnimatePresence initial={false}>
+        {toasts.map((t) => (
+          <motion.div
+            key={t.id}
+            layout
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -18, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.94 }}
+            transition={
+              reducedMotion
+                ? { duration: 0.01 }
+                : { type: 'spring', stiffness: 460, damping: 28, mass: 0.75 }
+            }
+            className={`arcade-card rounded-2xl px-3.5 py-2.5 border-[#FFB627] flex items-center gap-2.5 shadow-2xl ${
+              t.kind === 'achievement' ? 'zari-shimmer' : ''
+            }`}
+          >
+            <div className="w-8 h-8 rounded-xl bg-[#FFB627]/20 border border-[#FFB627]/50 flex items-center justify-center text-[#FFB627] shrink-0">
+              {t.kind === 'achievement' ? (
+                <Trophy className="w-4 h-4" />
+              ) : t.kind === 'mission' ? (
+                <Award className="w-4 h-4" />
+              ) : (
+                <Sparkles className="w-4 h-4" />
+              )}
             </div>
-            {t.subtitle && (
-              <div className="text-[11px] text-[#FFE9A8]/85 truncate">
-                {t.subtitle}
+            <div className="min-w-0">
+              <div className="font-extrabold text-xs text-[#FFF3D6] truncate">
+                {t.title}
               </div>
-            )}
-          </div>
-        </div>
-      ))}
+              {t.subtitle && (
+                <div className="text-[11px] text-[#FFE9A8]/85 truncate">
+                  {t.subtitle}
+                </div>
+              )}
+            </div>
+          </motion.div>
+        ))}
+      </AnimatePresence>
     </div>
   );
 };
