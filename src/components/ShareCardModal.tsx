@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Copy, Download, Share2 } from 'lucide-react';
+import { Check, Copy, Download, Share2, Sparkles } from 'lucide-react';
 import { drawShareCard, shareCardData, shareText } from '../engine';
 import { useGameStore } from '../store/gameStore';
 import { ArcadeButton, ModalShell } from './ui';
@@ -91,14 +91,28 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({ onClose }) => {
       icon={<Share2 className="w-5 h-5" />}
       onClose={onClose}
       maxWidthClass="max-w-md"
+      headerRight={
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFB627]/15 border border-[#FFB627]/40 text-[#FFB627] text-[10px] font-extrabold">
+          <Sparkles className="w-3 h-3" />
+          HD PNG
+        </span>
+      }
     >
       <div className="flex flex-col items-center gap-4">
-        <canvas
-          ref={canvasRef}
-          width={1080}
-          height={1350}
-          className="w-full max-w-[290px] aspect-[4/5] rounded-2xl border-2 border-[#FFB627]/60 shadow-2xl bg-[#1D3557]"
-        />
+        <div className="p-2 rounded-3xl bg-[#0f1e33]/90 border border-[#FFB627]/35 shadow-2xl">
+          <canvas
+            ref={canvasRef}
+            width={1080}
+            height={1350}
+            className="w-full max-w-[280px] aspect-[4/5] rounded-2xl border-2 border-[#FFB627]/70 bg-[#1D3557]"
+          />
+        </div>
+
+        <p className="text-xs text-[#FFE9A8]/80 text-center">
+          Challenge friends with your{' '}
+          <strong className="text-[#FFB627]">{cardData.city}</strong> procession as{' '}
+          <strong className="text-[#FFF3D6]">{cardData.character}</strong>.
+        </p>
 
         <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <ArcadeButton variant="gold" size="md" onClick={handleDownload}>
