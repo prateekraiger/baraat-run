@@ -6,6 +6,7 @@ import {
   Flame,
   Play,
   ShieldCheck,
+  Sparkles,
   Trophy,
 } from 'lucide-react';
 import { useGameStore } from '../store/gameStore';
@@ -47,6 +48,17 @@ export const DailyModal: React.FC<DailyModalProps> = ({ onClose }) => {
       icon={<Calendar className="w-5 h-5" />}
       onClose={onClose}
       maxWidthClass="max-w-md"
+      headerRight={
+        <span
+          className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${
+            daily.playedToday
+              ? 'bg-[#0E7C7B]/30 border-[#5eead4]/50 text-[#5eead4]'
+              : 'bg-[#FFB627]/20 border-[#FFB627]/60 text-[#FFB627]'
+          }`}
+        >
+          {daily.playedToday ? 'Played Today' : 'Fresh Street'}
+        </span>
+      }
     >
       <div className="flex flex-col gap-3.5">
         {/* Streak + Freeze */}
@@ -56,7 +68,7 @@ export const DailyModal: React.FC<DailyModalProps> = ({ onClose }) => {
               <Flame className="w-3.5 h-3.5 text-[#E4572E]" />
               Current Streak
             </div>
-            <div className="font-display text-3xl font-extrabold text-[#E4572E] mt-0.5">
+            <div className="font-display text-3xl font-extrabold text-[#E4572E] mt-0.5 tabular-nums">
               {daily.streak} {daily.streak === 1 ? 'day' : 'days'}
             </div>
           </div>
@@ -79,12 +91,19 @@ export const DailyModal: React.FC<DailyModalProps> = ({ onClose }) => {
         </div>
 
         {/* Daily Mission */}
-        <div className="rounded-2xl bg-[#152845]/90 border-2 border-[#FFB627]/50 p-3.5">
+        <div
+          className={`rounded-2xl p-3.5 border-2 transition-colors ${
+            daily.missionDone
+              ? 'bg-[#0E7C7B]/20 border-[#5eead4]/50'
+              : 'bg-[#152845]/90 border-[#FFB627]/55'
+          }`}
+        >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#FFB627]">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#FFB627] flex items-center gap-1">
+              <Sparkles className="w-3.5 h-3.5" />
               Today&apos;s Bonus Mission
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-[#FFB627] text-[#1D3557] text-[11px] font-extrabold">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#FFB627] text-[#1D3557] text-[11px] font-extrabold">
               +{daily.mission.bonus} coins
             </span>
           </div>
@@ -107,21 +126,21 @@ export const DailyModal: React.FC<DailyModalProps> = ({ onClose }) => {
           </div>
           {daily.best ? (
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="bg-[#0f1e33]/80 rounded-xl p-2">
-                <div className="text-[10px] text-[#FFE9A8]/70 font-bold">Banked</div>
-                <div className="font-extrabold text-sm text-[#FFB627] tabular-nums">
+              <div className="bg-[#0f1e33]/85 rounded-xl p-2 border border-[#FFF3D6]/10">
+                <div className="text-[10px] text-[#FFE9A8]/70 font-bold uppercase">Banked</div>
+                <div className="font-display font-extrabold text-base text-[#FFB627] tabular-nums">
                   {formatNum(daily.best.banked)}
                 </div>
               </div>
-              <div className="bg-[#0f1e33]/80 rounded-xl p-2">
-                <div className="text-[10px] text-[#FFE9A8]/70 font-bold">Distance</div>
-                <div className="font-extrabold text-sm text-[#FFF3D6] tabular-nums">
+              <div className="bg-[#0f1e33]/85 rounded-xl p-2 border border-[#FFF3D6]/10">
+                <div className="text-[10px] text-[#FFE9A8]/70 font-bold uppercase">Distance</div>
+                <div className="font-display font-extrabold text-base text-[#FFF3D6] tabular-nums">
                   {formatNum(daily.best.distance)}m
                 </div>
               </div>
-              <div className="bg-[#0f1e33]/80 rounded-xl p-2">
-                <div className="text-[10px] text-[#FFE9A8]/70 font-bold">Coins</div>
-                <div className="font-extrabold text-sm text-[#FFF3D6] tabular-nums">
+              <div className="bg-[#0f1e33]/85 rounded-xl p-2 border border-[#FFF3D6]/10">
+                <div className="text-[10px] text-[#FFE9A8]/70 font-bold uppercase">Coins</div>
+                <div className="font-display font-extrabold text-base text-[#5eead4] tabular-nums">
                   {formatNum(daily.best.coins)}
                 </div>
               </div>
@@ -134,12 +153,12 @@ export const DailyModal: React.FC<DailyModalProps> = ({ onClose }) => {
         </div>
 
         {/* Countdown */}
-        <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#0f1e33]/80 border border-[#FFF3D6]/10 text-xs">
-          <span className="inline-flex items-center gap-1.5 text-[#FFE9A8]/80 font-semibold">
+        <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#0f1e33]/85 border border-[#FFF3D6]/12 text-xs">
+          <span className="inline-flex items-center gap-1.5 text-[#FFE9A8]/85 font-semibold">
             <Clock className="w-4 h-4 text-[#4CC9F0]" />
             Next Daily Street (IST)
           </span>
-          <span className="font-extrabold text-[#FFF3D6] tabular-nums">
+          <span className="font-extrabold text-[#4CC9F0] tabular-nums tracking-wider">
             {formatCountdown(remainingMs)}
           </span>
         </div>
