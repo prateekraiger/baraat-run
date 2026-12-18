@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Baraat Run</string>
+    <string name="title_activity_main">Baraat Run</string>
+    <string name="package_name">com.baraatrun.dholdhamaka</string>
+    <string name="custom_url_scheme">com.baraatrun.dholdhamaka</string>
+</resources>
